@@ -14,6 +14,28 @@ let
     };
     meta.homepage = "https://github.com/romainl/vim-dichromatic/";
   };
+  vim-ollama = vimUtils.buildVimPlugin {
+    pname = "vim-ollama";
+    version = "2024-02-28";
+    src = pkgs.fetchFromGitHub {
+      owner = "nomnivore";
+      repo = "ollama.nvim";
+      rev = "d99e2462be8875602d173c117d5301862669d985";
+      sha256 = "sha256-LOa56hd92RoGiN6gd4AUUlCLc97URmlFsUvv3HM3XeI=";
+    };
+    meta.homepage = "https://github.com/nomnivore/ollama.nvim";
+  };
+  vim-gen = vimUtils.buildVimPlugin {
+    pname = "vim-gen";
+    version = "2024-02-28";
+    src = pkgs.fetchFromGitHub {
+      owner = "David-Kunz";
+      repo = "gen.nvim";
+      rev = "a6cc144ccd885a6ba104e8285a37e6ab627eda78";
+      sha256 = "sha256-l++B4IdnhsTp5ZFXJFM4/zVwsJ363b+ySd5D47nuvlw=";
+    };
+    meta.homepage = "https://github.com/David-Kunz/gen.nvim";
+  };
 in
   {
     home.username = "justin";
@@ -65,7 +87,7 @@ in
       seaborn
       sqlalchemy
       statsmodels
-      torchWithCuda
+      # torchWithCuda
       virtualenv
       websockets
       xarray
@@ -77,6 +99,7 @@ in
     pkgs.bash
     pkgs.bat                  # A cat(1) clone with wings.
     pkgs.bottom               # alternative to htop & ytop
+    pkgs.btop
     pkgs.bzip2
     pkgs.coreutils
     pkgs.docker
@@ -92,6 +115,7 @@ in
     pkgs.ncdu                 # disk space info (a better du)
     pkgs.nerdfonts
     pkgs.nodejs
+    # pkgs.ollama
     pkgs.pwgen
     pkgs.ripgrep
     pkgs.sbt
@@ -162,6 +186,10 @@ in
     };
   };
 
+  programs.atuin = {
+    enable = true;
+  };
+
   programs.bash = {
     enable = true;
     initExtra = ''
@@ -172,9 +200,17 @@ in
     '';
   };
 
+  programs.carapace = {
+    enable = true;
+  };
+
   programs.direnv = {
     enable = true;
     nix-direnv = { enable = true; };
+  };
+
+  programs.dircolors = {
+    enable = true;
   };
 
   programs.emacs = {
@@ -187,7 +223,7 @@ in
   programs.fish = {
     enable = true;
     interactiveShellInit = ''
-        ${pkgs.any-nix-shell}/bin/any-nix-shell fish --info-right | source
+      ${pkgs.any-nix-shell}/bin/any-nix-shell fish --info-right | source
     '';
   };
 
@@ -208,6 +244,10 @@ in
       format.pretty = "format:%C(auto,yellow)%h%C(auto,red)% G? %C(auto,cyan)%>(12,trunc)%ad %C(auto,bold blue)%<(7,trunc)%aN%C(auto,bold yellow)%gD%D %C(auto,reset)%s";
       core.fileMode = "false";
     };
+  };
+
+  programs.navi = {
+    enable = true;
   };
 
   programs.neovim = {
@@ -272,6 +312,8 @@ in
       pkgs.vimPlugins.vimspector
       pkgs.vimPlugins.which-key-nvim
       vim-dichromatic
+      vim-gen
+      vim-ollama
     ];
 
     extraPackages = [
@@ -422,7 +464,17 @@ in
 
       -- barbecue setup
       require('barbecue').setup()
+
+      -- ollama setup
+      require('ollama').setup({})
+
+      -- gen.nvim
+      require('gen').setup({})
     '';
+  };
+
+  programs.nix-index = {
+    enable = true;
   };
 
   programs.tmux = {
@@ -505,6 +557,16 @@ in
       # Initialize TMUX plugin manager (keep this line at the very bottom of tmux.conf)
       run '~/.tmux/plugins/tpm/tpm'
     '';
+  };
+
+  programs.zoxide = {
+    enable = true;
+  };
+
+  systemd.user.services.ollama = {
+    enable = false;
+    openBlasSupport = false;
+    cudaSupport = false;
   };
 
   # This value determines the Home Manager release that your configuration is
