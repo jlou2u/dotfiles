@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
+
+usage() {
+  cat <<'EOF'
+Usage: bin/dotfiles check
+       bin/dotfiles build [home|darwin|all]
+       bin/dotfiles status
+
+Targets the laptop using pinned inputs. Builds never activate configurations.
+The iMac and lump are awaiting inspection and are not build targets yet.
+EOF
+}
+
+case "${1:-help}" in
+  check)
+    [[ $# -eq 1 ]] || { usage >&2; exit 2; }
+    nix-instantiate --eval --strict --json "$repo_dir/nix/validate.nix"
+    ;;
+  build)
+    [[ $# -le 2 ]] || { usage >&2; exit 2; }
+    case "${2:-all}" in
+      home) targets=(home) ;;
+      darwin) targets=(darwin) ;;
+      all) targets=(home darwin) ;;
+      *) usage >&2; exit 2 ;;
+    esac
+    mkdir -p "$repo_dir/.local/builds"
+    for target in "${targets[@]}"; do
+      nix-build "$repo_dir/default.nix" -A "laptop.$target" \
+        --out-link "$repo_dir/.local/builds/laptop-$target"
+    done
+    ;;
+  status)
+    [[ $# -eq 1 ]] || { usage >&2; exit 2; }
+    printf 'Machine: %s\nRepository: %s\n' "$(hostname)" "$repo_dir"
+    for profile in "$HOME/.local/state/nix/profiles/home-manager" /run/current-system; do
+      printf '%s -> %s\n' "$profile" "$(readlink "$profile" || true)"
+    done
+    ;;
+  help|-h|--help) usage ;;
+  *) usage >&2; exit 2 ;;
+esac

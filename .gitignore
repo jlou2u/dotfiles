@@ -10,3 +10,7 @@ devenv.local.nix
 .pre-commit-config.yaml
 
 .idea/
+
+# Local migration backups and build results
+.local/
+result-*
