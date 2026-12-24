@@ -199,6 +199,17 @@ in
 
     extraLuaConfig = ''
 
+      vim.opt.foldenable = false
+
+      vim.api.nvim_create_autocmd("DiffUpdated", {
+        group = vim.api.nvim_create_augroup("DisableDiffFolding", { clear = true }),
+        callback = function()
+          for _, win in ipairs(vim.api.nvim_list_wins()) do
+            vim.wo[win].foldenable = false
+          end
+        end,
+      })
+
       -- smartcolumn setup
       local config = {
         colorcolumn = "80",
