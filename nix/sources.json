@@ -1,0 +1,20 @@
+{
+  "nixpkgs": {
+    "revision": "09ec6a0881e1a36c29d67497693a67a16f4da573",
+    "url": "https://releases.nixos.org/nixpkgs/nixpkgs-24.05pre556102.09ec6a0881e1/nixexprs.tar.xz",
+    "sha256": "1kggk5vqagpp269744k6qmialb0p9r79b7x6s588myvlmp6jrwj1",
+    "storePath": "/nix/store/81d6lv96pws78iijmmsra5ql8wxgb1cb-nixpkgs/nixpkgs"
+  },
+  "home-manager": {
+    "revision": "93e804e7f8a1eb88bde6117cd5046501e66aa4bd",
+    "url": "https://github.com/nix-community/home-manager/archive/93e804e7f8a1eb88bde6117cd5046501e66aa4bd.tar.gz",
+    "sha256": "0kizrqmw0ryk96lc6v2nllg7znwcb84mf20nhqiqf8gascllvwwl",
+    "storePath": "/nix/store/6vyh32i1arhn2czb02jkqs620b3a3f7h-home-manager/home-manager"
+  },
+  "darwin": {
+    "revision": "0dd382b70c351f528561f71a0a7df82c9d2be9a4",
+    "url": "https://github.com/LnL7/nix-darwin/archive/0dd382b70c351f528561f71a0a7df82c9d2be9a4.tar.gz",
+    "sha256": "0hdj513ifs4r6h232pigsadykgf3m6m5mij2kqd0mpm114v0mq4r",
+    "storePath": "/nix/store/41214fy184211h1qn4i1pw0a5vhasnwd-darwin/darwin"
+  }
+}
