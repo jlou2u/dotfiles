@@ -10,6 +10,19 @@ also saved locally under `.local/migration-2026-12-23/`. That directory is
 ignored by Git and is a local backup, not a replacement for the checkpoint.
 It does not contain private keys, authentication stores, or shell histories.
 
+## Existing GitHub configuration
+
+While preparing the PR, fetching GitHub's default branch revealed that `main`
+was 63 commits ahead of this laptop's original checkout. It already contains
+a flake with the NixOS target `imac7`, including `nixos/`, `home-manager/`,
+overlays, packages, and encrypted secrets. Its hardware module declares
+`x86_64-linux`; its use on the physical iMac remains unverified.
+
+Those files and `flake.lock` are preserved from `main`. The new laptop targets
+coexist with that flake and use their own recovered inputs. The root
+`config.nix` is retained because this laptop's existing symlink and the new
+build entry point use it. Documentation and ignore rules cover both layouts.
+
 ## Working laptop baseline
 
 | Component | Selected generation |
@@ -94,9 +107,10 @@ be copied into this repository.
 
 The current `~/.config/tmux/tmux.conf` link is valid. Its inherited reload
 binding still references `~/.tmux.conf`; fix that binding as a separate,
-reviewable behavior change. The repository's `.condarc` and
-`docker_config.json` differ from the current standalone files and are not
-currently managed. Keep them until their contents have been reconciled.
+reviewable behavior change. The old checkout's `.condarc` and
+`docker_config.json` differed from the current standalone files and were not
+managed. They were already removed on GitHub's `main` branch; their originals
+remain available in Git history. No local standalone configuration is removed.
 
 ## Rollback
 

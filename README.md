@@ -1,14 +1,25 @@
 # Dotfiles
 
-Shared Home Manager settings and separate configurations for Justin's machines.
+![Dotfiles logo](logo.jpg)
+
+Nix configuration for Justin's machines. The existing NixOS flake and the
+laptop's pinned Home Manager/nix-darwin entry points coexist in this repository.
 
 | Machine | Status | Configuration |
 | --- | --- | --- |
 | Laptop (`MacBook-Pro.local`, Intel macOS) | Migration target | [`hosts/laptop`](hosts/laptop) |
-| iMac | Awaiting inspection; no changes or remote access planned | [`hosts/imac`](hosts/imac) |
+| iMac | Awaiting inspection; existing `imac7` NixOS target may apply | [`hosts/imac`](hosts/imac), [`nixos`](nixos) |
 | `lump` (NixOS Linux) | Offline; hardware and boot recovery pending | [`hosts/lump`](hosts/lump) |
 
-## Layout
+## Existing NixOS flake
+
+`flake.nix` and `flake.lock` define `nixosConfigurations.imac7`, using
+`nixos/`, `home-manager/`, `modules/nixos/`, `modules/home-manager/`,
+`overlays/`, `pkgs/`, and `secrets/`. These files are preserved from the
+current GitHub `main` branch. The laptop migration does not modify this target
+or its pinned inputs. Its use on the physical iMac remains unverified.
+
+## Laptop and recovery layout
 
 - `modules/home/`: shared packages, shells, editors, Git, terminal, and tmux.
 - `modules/darwin/`: shared macOS settings and system packages.
@@ -37,8 +48,8 @@ From this checkout:
 
 `check` evaluates both targets. `build` produces results under
 `.local/builds/` and does **not** activate them or change profiles. These commands
-require access to the Nix daemon. Only the laptop is currently exported as a
-build target.
+require access to the Nix daemon. Only the laptop is exported by this new pinned build entry point; the existing
+flake continues to export `imac7` separately.
 
 Use these pinned build commands during migration. The ordinary `home-manager`
 and `darwin-rebuild` commands can still select your newer channel versions.
@@ -56,4 +67,4 @@ validation results, rollback paths, and remaining work. Existing standalone
 configuration files and broken links are listed there for later reconciliation.
 
 Do not apply the laptop target to the iMac or lump. Those machines need their
-own inspection before activation instructions or build targets are added.
+own inspection before changing or activating their configurations.
